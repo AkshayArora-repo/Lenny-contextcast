@@ -1,0 +1,26 @@
+# company culture
+
+Episodes discussing **company culture**:
+
+- [Chip Conley](../transcripts/chip-conley/transcript.md)
+- [Dharmesh Shah](../transcripts/dharmesh-shah/transcript.md)
+- [Eeke de Milliano](../transcripts/eeke-de-milliano/transcript.md)
+- [Elizabeth Stone](../transcripts/elizabeth-stone/transcript.md)
+- [Eric Ries](../transcripts/eric-ries/transcript.md)
+- [Karri Saarinen](../transcripts/karri-saarinen/transcript.md)
+- [Ray Cao](../transcripts/ray-cao/transcript.md)
+- [Tobi Lutke](../transcripts/tobi-lutke/transcript.md)
+- [Ivan Zhao](../transcripts/ivan-zhao/transcript.md)
+- [Jason Feifer](../transcripts/jason-feifer/transcript.md)
+- [Keith Yandell](../transcripts/keith-yandell/transcript.md)
+- [Laura Modi](../transcripts/laura-modi/transcript.md)
+- [Logan Kilpatrick](../transcripts/logan-kilpatrick/transcript.md)
+- [Lulu Cheng Meservey](../transcripts/lulu-cheng-meservey/transcript.md)
+- [Matt Mullenweg](../transcripts/matt-mullenweg/transcript.md)
+- [Maya Prohovnik](../transcripts/maya-prohovnik/transcript.md)
+- [Nabeel S. Qureshi](../transcripts/nabeel-s-qureshi/transcript.md)
+- [Rachel Lockett](../transcripts/rachel-lockett/transcript.md)
+- [Sahil Mansuri](../transcripts/sahil-mansuri/transcript.md)
+- [Shishir Mehrotra](../transcripts/shishir-mehrotra/transcript.md)
+- [Stewart Butterfield](../transcripts/stewart-butterfield/transcript.md)
+- [Upasna Gautam](../transcripts/upasna-gautam/transcript.md)

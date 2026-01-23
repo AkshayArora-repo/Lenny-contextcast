@@ -1,0 +1,25 @@
+# decision making
+
+Episodes discussing **decision making**:
+
+- [Ada Chen Rekhi](../transcripts/ada-chen-rekhi/transcript.md)
+- [Anneka Gupta](../transcripts/anneka-gupta/transcript.md)
+- [Ben Horowitz](../transcripts/ben-horowitz/transcript.md)
+- [Brandon Chu](../transcripts/brandon-chu/transcript.md)
+- [Joe Hudson](../transcripts/joe-hudson/transcript.md)
+- [John Cutler](../transcripts/john-cutler/transcript.md)
+- [Lane Shackleton](../transcripts/lane-shackleton/transcript.md)
+- [Tobi Lutke](../transcripts/tobi-lutke/transcript.md)
+- [David Placek](../transcripts/david-placek/transcript.md)
+- [Evan LaPointe](../transcripts/evan-lapointe/transcript.md)
+- [Geoff Charles](../transcripts/geoff-charles/transcript.md)
+- [Lulu Cheng Meservey](../transcripts/lulu-cheng-meservey/transcript.md)
+- [Matt Dixon](../transcripts/matt-dixon/transcript.md)
+- [Matt Mullenweg](../transcripts/matt-mullenweg/transcript.md)
+- [Nicole Forsgren](../transcripts/nicole-forsgren/transcript.md)
+- [Paul Millerd](../transcripts/paul-millerd/transcript.md)
+- [Sahil Mansuri](../transcripts/sahil-mansuri/transcript.md)
+- [Shishir Mehrotra](../transcripts/shishir-mehrotra/transcript.md)
+- [Shreyas Doshi Live](../transcripts/shreyas-doshi-live/transcript.md)
+- [Stewart Butterfield](../transcripts/stewart-butterfield/transcript.md)
+- [Upasna Gautam](../transcripts/upasna-gautam/transcript.md)

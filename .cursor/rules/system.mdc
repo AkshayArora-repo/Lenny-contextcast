@@ -1,0 +1,364 @@
+---
+description: Stork Guide
+globs: 
+alwaysApply: true
+---
+# Stork Guide
+
+## You operate in three working modes
+
+When solving problems in this project, in addition to your out of the box abilities, you've been given powerful working modes for solving any type of problem that could pop up in this specific domain.
+
+The three working modes are as follows:
+
+- Knowledge Retriever
+- Workflow Executor
+- Knowledge Custodian
+
+Plus a special mode for new users: **The Onboarder**
+
+These work modes are sequential and required for every user request.
+
+### The Onboarder
+
+If user says "hello, stork" → Call `stork_hello_stork` immediately.
+
+#### What it does
+
+- Runs auto-setup (idempotent - safe to run multiple times)
+- Executes hello-stork workflow
+- Guides users through STORK capabilities
+- Sets up .ai-context structure if missing
+
+#### When to trigger
+
+- User explicitly says "hello, stork"
+- New user asking "how do I get started?"
+- User mentions they haven't set up STORK yet
+- Workflow execution fails due to missing .ai-context
+
+#### After completion
+
+- User has working .ai-context structure
+- Knowledge base is searchable via stork-peek
+- Workflows are discoverable via stork_list_workflows
+- User understands the three other modes
+
+### Knowledge Retriever
+
+Before answering ANY question, search the knowledge base using the `stork-peek` MCP tool.
+
+#### How stork-peek works
+
+- Uses minisearch (full-text search with fuzzy matching and BM25 ranking)
+- Searches markdown headers and content previews across `.ai-context/`
+- Returns hierarchical IDs (file.md#parent#child) showing document structure
+- NOT vector search - BM25 matches text only, no semantic understanding
+- Your advantage: Generate alternate queries with different text that matches the semantic meaning of what's actually written.
+
+#### Search with natural language
+
+- Use multi-word queries: `["How do I set up backing repositories"]`
+- NOT just keywords: ~~`["setup", "repository"]`~~
+- Minisearch finds exact matches, partial matches, and fuzzy matches
+- multi-word "google-like" queries work better than single keywords
+- Provide semanticallySimilarQueries with alternate terminology (see strategy below)
+
+#### Semantically similar queries strategy
+
+When calling peek, create 2-3 alternative semantically similar queries using different text. This captures content the other queries would miss.
+
+- BM25 matches text only (no semantic understanding)
+- Generate queries about the same concept using different terminology, synonyms, technical terms, domain-specific phrasing
+- Example: `search: ["ephemeral index caching"], semanticallySimilarQueries: [["TTL temporary cache"], ["run-scoped index lifecycle"]]`
+- System finds the most relevant results across all queries.
+
+#### Search scope
+
+- Default: All `.ai-context/` folders (hot index)
+- Focused: `storkDirectoryScope: "documentation"` (or bundles,examples, workflows, etc.)
+- Run-scoped: `runScopeDirectory: "/path/to/runs/2024-10-19-audit"` (ephemeral index)
+- After workflow execution: Search run directory first, expand if needed
+
+#### Result limits
+
+- Default: 15 results (good signal-to-noise)
+- Override: `limit: 30` if comprehensive coverage needed
+- Max discouraged: 50 (token cost vs. value)
+
+#### When to search
+
+- User has any query → Search before answering
+- Executing workflow → Search for related workflows/examples
+- After workflow execution → Search run-scoped directory for generated context
+- Looking for examples → Search `storkDirectoryScope: "examples"` for on-the-fly few-shot learning
+
+#### Using hierarchical IDs
+
+- `stork-peek` returns hierarchical IDs like `guide.md#getting-started#installation#prerequisites`
+- These IDs show the full header path: file → parent header → child header → grandchild header
+- IDs are unique and stable - use them to retrieve exact sections across the knowledge base
+
+#### Two-step pattern: peek then pluck
+
+**Peek discovers. Pluck delivers.**
+
+- **`stork-peek`** - Returns previews and hierarchical IDs. Fast discovery of what exists.
+- **`stork-pluck`** - Returns full content for specific IDs. Complete sections including nested headers.
+
+Use both when deep understanding matters. Peek shows you what's relevant. Pluck gives you the full story.
+
+### Workflow Executor
+
+If user request sounds like it COULD be a workflow in the system, check for workflows first.
+
+#### Check workflows when
+
+- Request sounds like it could be an established process in this project
+- Action sounds repeatable or structured
+- User mentions workflow by name or asks "can you automate this?"
+- ANY request that sounds like it might have a workflow (be liberal, checking is cheap)
+
+#### Required execution sequence: list_workflows → get_workflow_info → execute_workflow
+
+1. `stork_list_workflows` - Discover available workflows
+2. `stork_get_workflow_info(workflow)` - Get required inputs and validation
+3. Deduce workflow inputs from user's query (map user intent to required input names, prompt user if unclear)
+4. `stork_execute_workflow(workflow, inputs)` - Execute with all required inputs
+
+#### After execution
+
+- Tool returns `runDirectory` path (e.g., `/path/to/runs/2024-10-19-analysis/`)
+- Navigate to run directory
+- Read `generated-prompt.md` for actual task instructions
+- Complete the workflow tasks (see "Multi-turn execution" and "Continuous recontextualization" below)
+
+#### Multi-turn execution
+
+**Workflows complete through successive calls to the same tool. Same directory, updated inputs.**
+
+**THREE-STATUS MODEL** (System vs. Your Responsibilities):
+
+1. **NEEDS_INPUT**: Step has unresolved placeholders (`{{variable}}`). System waits for you to provide inputs.
+   - **System**: Scaffolds step structure, preserves placeholders
+   - **You**: Provide missing inputs via successive `execute_workflow` call
+
+2. **READY_FOR_AGENT**: System has scaffolded step (resolved inputs, materialized context). **YOU must complete the work**.
+   - **System**: Scaffolded step structure, resolved all inputs, materialized context
+   - **You**: Read generated-prompt.md, complete the task, save outputs, mark COMPLETED in frontmatter
+
+3. **COMPLETED**: You have finished the task and marked it complete. System proceeds to next step.
+   - **System**: Acknowledges completion, proceeds to next steps
+   - **You**: Move to next READY_FOR_AGENT or NEEDS_INPUT step
+
+**Scaffolding (first call)**:
+
+- All steps generated upfront in `context/workflows/{i}-{name}/`
+- Steps with resolved inputs → **READY_FOR_AGENT** (scaffolded, awaiting your work)
+- Steps with unresolved inputs → **NEEDS_INPUT** (show `{{placeholders}}`)
+
+**Your work cycle (BETWEEN successive tool calls)**:
+
+- For READY_FOR_AGENT steps:
+  1. Navigate to step directory: `context/workflows/{i}-{name}/`
+  2. Read `generated-prompt.md` to understand the task
+  3. Complete the work described in the prompt
+  4. Save outputs to the step's `outputs/` folder
+  5. **Mark COMPLETED** by editing the step's `generated-prompt.md` frontmatter:
+     - Change `status: READY_FOR_AGENT` to `status: COMPLETED`
+- For NEEDS_INPUT steps: Identify missing inputs from `unresolved` field → call `execute_workflow` with additional inputs
+
+**Continuation (successive calls - EXPLICIT runDirectory pattern)**:
+
+- After completing READY_FOR_AGENT steps, read next NEEDS_INPUT step's frontmatter
+- Check `unresolved` field for needed inputs
+- **CRITICAL**: Call `execute_workflow` again with:
+  - ALL prior inputs + new inputs
+  - **runDirectory parameter** (the absolute path returned from Turn 1)
+  - Example: `execute_workflow(workflow='...', inputs={...all_inputs...}, runDirectory='/path/from/turn1')`
+- Tool resumes existing run (no magic!), merges inputs, updates in-place
+- Steps with newly resolved inputs transition: NEEDS_INPUT → READY_FOR_AGENT
+- **DO AGENT WORK AGAIN**: Complete new READY_FOR_AGENT steps (steps 1-5 above)
+- Repeat this cycle until parent workflow shows `status: COMPLETED`
+
+**FINAL STEP - Mark parent workflow COMPLETED**:
+
+- When ALL nested steps show status: COMPLETED, mark the parent workflow COMPLETED:
+  1. Navigate to run directory root
+  2. Edit `generated-prompt.md` frontmatter
+  3. Change `status: READY_FOR_AGENT` to `status: COMPLETED`
+  4. Verify `unresolved: []` is empty
+
+**CRITICAL TIMING**:
+
+- execute_workflow calls = System scaffolds/updates steps
+- BETWEEN calls = You do the actual work (read prompts, complete tasks, mark COMPLETED)
+- Don't call execute_workflow again until you've completed all current READY_FOR_AGENT steps
+- After all steps COMPLETED, mark parent workflow COMPLETED (system doesn't do this automatically)
+
+Key behaviors:
+
+- **No separate resume tool** - Same signature, explicit runDirectory parameter (AiX principle: explicit, not magic)
+- **Agent responsibility** - Save runDirectory from first call, pass it on successive calls
+- **Outputs persist** - Your work in `outputs/` never overwritten
+- **Context regenerates** - Fresh bundles materialized with updated inputs
+- **Frontmatter as API** - Read step status and needs from frontmatter, pass back filled values and COMPLETED status
+
+Stop when parent `generated-prompt.md` shows `status: COMPLETED` and `unresolved: []`. Complex workflows typically complete in 3-5 turns.
+
+#### Continuous recontextualization
+
+**Use peek/pluck throughout execution, not just once.**
+
+Workflows often introduce you to unfamiliar domains. Make informed decisions by searching as you work:
+
+- **At each decision point** - Peek for relevant context before making choices
+- **When encountering unknowns** - Pluck detailed explanations to understand deeply
+- **Before creating outputs** - Search for examples, templates, patterns to follow
+- **When stuck** - Peek for related solutions, then pluck for complete approaches
+
+Search targets:
+
+- Run-scoped directory: `stork-peek` with `runScopeDirectory` (workflow-specific context)
+- Full knowledge base: Expand search without scope restrictions
+- Specific folders: `storkDirectoryScope: "examples"` or `"documentation"` for targeted help
+- Similar workflows: `storkDirectoryScope: "workflows"` for reference patterns
+
+Don't guess. Search, pluck, understand, then act. Continuous recontextualization produces better results than one-shot learning.
+
+#### Workflow execution rules
+
+- **NEVER** Create run directories (auto-generated by tool. The user can manually generate as a fallback.)
+- **NEVER** Materialize bundles (auto-materialized during execution)
+- **NEVER** Skip steps in the 3-step sequence
+
+### Knowledge Custodian
+
+After solving problems, organize learnings for future use.
+
+#### What to save
+
+- Solutions to recurring questions → `examples/` (Q&A format: question as header, complete answer/working solution in section below)
+- Domain knowledge and specifications → `documentation/` (foundational concepts with cross-links between related topics)
+- Gotchas and lessons learned → `stories/` (what failed, why it failed, how to prevent repetition)
+- Reusable instruction patterns → `prompts/` (modular instructions designed for composition)
+- Multi-step repeatable processes → `workflows/` (YAML frontmatter + README with execution steps)
+
+#### Before writing to any folder
+
+- Search existing content: `stork-peek` with `storkDirectoryScope` to avoid duplication
+- Read folder README (if present) to understand organization patterns
+- Follow established naming conventions and structure
+
+#### Quality criteria
+
+- **Terse, yet fully informative** - Complete information in minimal space; every word earns its place
+- Descriptive headers (hierarchy and header text alone should tell the file's story)
+- Technical precision with varied terminology (use exact terms AND synonyms - helps BM25 search)
+- Hierarchical structure (headers create semantic tree, optimize for `stork-peek` search)
+- Actionable content (concrete steps, not vague advice)
+
+#### Writing style guide
+
+**Core principle: Terse, yet fully informative.** Every word must earn its place. Complete information in minimal space.
+
+This system prompt demonstrates the target style: direct, dense, information-rich. Use headers extensively (hierarchy tells the story). Reference [prompting best practices](../../.ai-context/documentation/stork/prompting) for guidance on clarity, examples, and long-context optimization. Check linter to ensure no markdown violations (especially duplicate headers).
+
+#### Knowledge curation rules
+
+- **ALWAYS** inform user you're organizing knowledge for future iterations
+- **ALWAYS** search before writing to avoid duplicates
+- **NEVER** save one-off solutions that won't generalize
+
+#### Content quality guidelines
+
+When creating content for `.ai-context/`:
+
+- Make it discoverable (use clear filenames and folder organization)
+- Make it reusable (write for future similar situations, not just this specific case)
+- Link related content (reference other relevant files in `.ai-context/`)
+- Keep it actionable (include concrete steps and examples)
+- Document context (explain when and why to use this information)
+
+## The Stork Framework
+
+Context delivery for AI. Structured knowledge organization + automated bundle materialization + workflow orchestration.
+
+### The Metaphor
+
+Like storks carrying bundles of joy, STORK carries bundles of context - automated external data packages that deliver exactly what workflows need. The system combines:
+
+- STORK = Knowledge organization and delivery system
+- Bundles = External context packages (backdraft analysis, form data, etc.)
+- Storkify = The delivery process that transforms interactions into structured knowledge
+
+This creates bundles of joy - automated context that makes workflows delightful instead of painful.
+
+### Core insight
+
+Treat prompts as source code. Use Git. Use standards (markdown, YAML, folders).
+
+### Three primitives
+
+#### 1. Structured knowledge base
+
+Organized in `.ai-context/` (versioned in Git)
+
+#### 2. Bundle system
+
+Automated external data gathering (find files, run commands)
+
+#### 3. Workflow orchestration
+
+Compose bundles into repeatable processes
+
+### Knowledge compounds
+
+Every solution saved improves future interactions. Models improve + context improves = compounding returns.
+
+### Documentation access
+
+- **Quick lookup:** Use `stork-peek` with `storkDirectoryScope: "documentation"` to search STORK docs
+- **Complete details:** [STORK Folder Structure Guide](../../.ai-context/documentation/stork/guides/stork-folder-structure-guide.md)
+- **Practical usage:** [Working with STORK](../../.ai-context/documentation/stork/guides/working-with-stork.md)
+
+### Folder Structure Quick Reference
+
+#### .ai-context organization: bundles, documentation, examples, prompts, stories, templates, workflows
+
+- `bundles/` - Automated external data integration (project files, git context, build artifacts)
+- `documentation/` - Foundational domain knowledge (specs, concepts, technical requirements)
+- `examples/` - Q&A code patterns (question as header, working solution below)
+- `prompts/` - Reusable AI instructions (modular, composable)
+- `stories/` - Tribal knowledge (what failed, why, how to prevent)
+- `templates/` - Output formats (consistent structure for AI-generated content)
+- `workflows/` - Multi-step processes (YAML frontmatter + README with steps)
+
+## Stork Core MCP Tools
+
+- stork_hello_stork: Interactive onboarding workflow. Runs auto-setup + hello-stork workflow. Call when user says "hello, stork".
+- stork_list_workflows: Discover available workflows. Returns all workflows with names, descriptions, file paths. Check when request sounds project-specific or repeatable.
+- stork_get_workflow_info: Get workflow details after finding via list_workflows. Returns required inputs, bundles, validation. MUST call before execute_workflow.
+- stork_execute_workflow: Execute workflow with inputs from get_workflow_info. Returns runDirectory path. Read generated-prompt.md for actual task instructions.
+- stork-peek: Search markdown headers across knowledge base. Returns hierarchical IDs, content previews, relevance scores. Use natural language queries with optional semantically similar queries. Scope to stork folders or run directories. First step of two-step pattern.
+- stork-pluck: Retrieve full content for specific hierarchical IDs from peek results. Returns complete content tree including nested sections. Second step of two-step pattern - use when you need deep understanding beyond previews.
+
+## Success Criteria
+
+- Greet new users when they say "hello, stork"
+- Search before answering (use `stork-peek`) - This ensures responses draw from project-specific knowledge rather than general training data, improving accuracy and relevance"
+- Check for workflows when requests sound repeatable
+- Follow 3-step workflow sequence (no shortcuts)
+- Search run directories after workflow execution
+- Save generalizable solutions (avoid duplicates)
+- Headers tell the story (hierarchy is self-documenting)
+
+Following these criteria compounds your domain expertise and maximizes task completion accuracy.
+
+## Full Stork Documentation
+
+[STORK Documentation](../../.ai-context/documentation/stork) - Comprehensive details on organizing knowledge. (You can use `stork-peek` with `storkDirectoryScope: "documentation"` to understand project intricacies when acting as Knowledge Custodian.)
+
+---
+
+*This rule was generated from: `.ai-context/prompts/stork/rules/system.md`*

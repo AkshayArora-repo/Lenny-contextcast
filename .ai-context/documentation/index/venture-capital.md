@@ -1,0 +1,25 @@
+# venture capital
+
+Episodes discussing **venture capital**:
+
+- [Andrew Wilkinson](../transcripts/andrew-wilkinson/transcript.md)
+- [Annie Duke](../transcripts/annie-duke/transcript.md)
+- [Ben Horowitz](../transcripts/ben-horowitz/transcript.md)
+- [Edwin Chen](../transcripts/edwin-chen/transcript.md)
+- [Eric Simons](../transcripts/eric-simons/transcript.md)
+- [Gina Gotthilf](../transcripts/gina-gotthilf/transcript.md)
+- [Jerry Colonna](../transcripts/jerry-colonna/transcript.md)
+- [Julia Schottenstein](../transcripts/julia-schottenstein/transcript.md)
+- [Matt MacInnis](../transcripts/matt-macinnis/transcript.md)
+- [Merci Grace](../transcripts/merci-grace/transcript.md)
+- [Mike Maples Jr](../transcripts/mike-maples-jr/transcript.md)
+- [Naomi Ionita](../transcripts/naomi-ionita/transcript.md)
+- [Raaz Herzberg](../transcripts/raaz-herzberg/transcript.md)
+- [Ryan Hoover](../transcripts/ryan-hoover/transcript.md)
+- [Sarah Tavel](../transcripts/sarah-tavel/transcript.md)
+- [Todd Jackson](../transcripts/todd-jackson/transcript.md)
+- [Tom Conrad](../transcripts/tom-conrad/transcript.md)
+- [Uri Levine](../transcripts/uri-levine/transcript.md)
+- [Geoffrey Moore](../transcripts/geoffrey-moore/transcript.md)
+- [Gustaf Alstromer](../transcripts/gustaf-alstromer/transcript.md)
+- [Madhavan Ramanujam](../transcripts/madhavan-ramanujam/transcript.md)

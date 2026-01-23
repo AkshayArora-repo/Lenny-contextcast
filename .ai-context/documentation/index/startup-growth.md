@@ -1,0 +1,28 @@
+# startup growth
+
+Episodes discussing **startup growth**:
+
+- [Anton Osika](../transcripts/anton-osika/transcript.md)
+- [Eric Simons](../transcripts/eric-simons/transcript.md)
+- [Grant Lee](../transcripts/grant-lee/transcript.md)
+- [Heidi Helfand](../transcripts/heidi-helfand/transcript.md)
+- [Julian Shapiro](../transcripts/julian-shapiro/transcript.md)
+- [Kevin Aluwi](../transcripts/kevin-aluwi/transcript.md)
+- [Krithika Shankarraman](../transcripts/krithika-shankarraman/transcript.md)
+- [Merci Grace](../transcripts/merci-grace/transcript.md)
+- [Sarah Tavel](../transcripts/sarah-tavel/transcript.md)
+- [Zoelle Egner](../transcripts/zoelle-egner/transcript.md)
+- [Alexander Embiricos](../transcripts/alexander-embiricos/transcript.md)
+- [Brendan Foody](../transcripts/brendan-foody/transcript.md)
+- [Brian Balfour](../transcripts/brian-balfour/transcript.md)
+- [Crystal W](../transcripts/crystal-w/transcript.md)
+- [Emilie Gerber](../transcripts/emilie-gerber/transcript.md)
+- [Emily Kramer](../transcripts/emily-kramer/transcript.md)
+- [Geoff Charles](../transcripts/geoff-charles/transcript.md)
+- [Ivan Zhao](../transcripts/ivan-zhao/transcript.md)
+- [Jason Droege](../transcripts/jason-droege/transcript.md)
+- [Jiaona Zhang](../transcripts/jiaona-zhang/transcript.md)
+- [Lulu Cheng Meservey](../transcripts/lulu-cheng-meservey/transcript.md)
+- [Pete Kazanjy](../transcripts/pete-kazanjy/transcript.md)
+- [Scott Wu](../transcripts/scott-wu/transcript.md)
+- [Sean Ellis](../transcripts/sean-ellis/transcript.md)
