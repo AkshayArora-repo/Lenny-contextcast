@@ -1,4 +1,4 @@
-# PM Knowledge Base
+# Lenny's Contextcast
 
 A searchable knowledge base of **303 Lenny's Podcast transcripts** with AI-powered prompts to help Product Managers research topics and get situational advice.
 
