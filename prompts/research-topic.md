@@ -55,7 +55,7 @@ When researching **{{topic}}**:
 
 **User asks:** "Research product-market fit across Lenny's podcasts"
 
-**AI searches:** 
+**AI searches:**
 - `documentation/index/product-market-fit.md` for categorized episodes
 - Transcripts mentioning "product-market fit", "PMF", "market fit"
 

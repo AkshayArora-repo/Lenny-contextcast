@@ -13,8 +13,8 @@ A searchable knowledge base of **303 Lenny's Podcast transcripts** with AI-power
 ### 1. Clone the Repository
 
 ```bash
-git clone https://github.com/AkshayArora-repo/pm-knowledge-base.git
-cd pm-knowledge-base
+git clone https://github.com/AkshayArora-repo/Lenny-contextcast.git
+cd Lenny-contextcast
 ```
 
 ### 2. Open in Cursor
@@ -68,20 +68,20 @@ Situational advice for real PM challenges.
 ## Folder Structure
 
 ```
-pm-knowledge-base/
-├── .ai-context/
-│   ├── documentation/
-│   │   ├── index/           # 87 topic files (leadership.md, etc.)
-│   │   └── transcripts/     # 303 episode transcripts
-│   ├── prompts/             # AI prompts
-│   │   ├── research-topic.md
-│   │   └── get-advice.md
-│   ├── examples/            # (empty - add your own!)
-│   ├── templates/           # (empty - add your own!)
-│   ├── workflows/           # (empty - add your own!)
-│   └── stories/             # (empty - add your own!)
+lenny-contextcast/                # Stork backing repo
+├── bundles/                      # Automated data integration
+├── documentation/
+│   ├── index/                    # 87 topic files (leadership.md, etc.)
+│   └── transcripts/              # 303 episode transcripts
+├── prompts/                      # AI prompts
+│   ├── research-topic.md
+│   └── get-advice.md
+├── examples/                     # (empty - add your own!)
+├── templates/                    # (empty - add your own!)
+├── workflows/                    # (empty - add your own!)
+├── stories/                      # (empty - add your own!)
 ├── scripts/
-│   └── build-index.sh       # Script to index new episodes
+│   └── build-index.sh            # Script to index new episodes
 └── README.md
 ```
 
@@ -89,7 +89,7 @@ pm-knowledge-base/
 
 When Lenny releases a new episode:
 
-1. Add the transcript to `.ai-context/documentation/transcripts/{guest-name}/transcript.md`
+1. Add the transcript to `documentation/transcripts/{guest-name}/transcript.md`
 2. Run the indexing script:
    ```bash
    ./scripts/build-index.sh
@@ -100,18 +100,18 @@ The script uses Claude CLI to analyze transcripts and categorize them by topic.
 
 ## Browse by Topic
 
-Check `.ai-context/documentation/index/` for pre-categorized episodes:
+Check `documentation/index/` for pre-categorized episodes:
 
 | Topic | Episodes |
 |-------|----------|
-| [Product Management](/.ai-context/documentation/index/product-management.md) | 142 |
-| [Leadership](/.ai-context/documentation/index/leadership.md) | 73 |
-| [Entrepreneurship](/.ai-context/documentation/index/entrepreneurship.md) | 52 |
-| [Product Strategy](/.ai-context/documentation/index/product-strategy.md) | 52 |
-| [Career Development](/.ai-context/documentation/index/career-development.md) | 40 |
-| [Growth Strategy](/.ai-context/documentation/index/growth-strategy.md) | 33 |
+| [Product Management](documentation/index/product-management.md) | 142 |
+| [Leadership](documentation/index/leadership.md) | 73 |
+| [Entrepreneurship](documentation/index/entrepreneurship.md) | 52 |
+| [Product Strategy](documentation/index/product-strategy.md) | 52 |
+| [Career Development](documentation/index/career-development.md) | 40 |
+| [Growth Strategy](documentation/index/growth-strategy.md) | 33 |
 
-See [all 87 topics](/.ai-context/documentation/index/README.md).
+See [all 87 topics](documentation/index/README.md).
 
 ## Notable Guests
 
@@ -128,13 +128,13 @@ Transcripts include interviews with:
 ## Contributing
 
 ### Add Examples
-Found a great Q&A pattern? Add it to `.ai-context/examples/`
+Found a great Q&A pattern? Add it to `examples/`
 
 ### Add Templates
-Created a useful template? Add it to `.ai-context/templates/`
+Created a useful template? Add it to `templates/`
 
 ### Improve Prompts
-Have ideas to improve the prompts? Edit files in `.ai-context/prompts/`
+Have ideas to improve the prompts? Edit files in `prompts/`
 
 ## Stork Integration (Optional)
 

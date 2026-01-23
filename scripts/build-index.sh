@@ -12,8 +12,8 @@
 
 set -e
 
-EPISODES_DIR="${EPISODES_DIR:-.ai-context/documentation/transcripts}"
-OUTPUT_DIR="${OUTPUT_DIR:-.ai-context/documentation/index}"
+EPISODES_DIR="${EPISODES_DIR:-documentation/transcripts}"
+OUTPUT_DIR="${OUTPUT_DIR:-documentation/index}"
 TEMP_DIR="${TEMP_DIR:-$(mktemp -d)}"
 
 # Track progress
