@@ -291,7 +291,7 @@ This repo builds on the amazing work of the community:
 ## Credits
 
 - **Transcripts**: [Lenny's Podcast](https://www.lennyspodcast.com/) and [YouTube Channel](https://www.youtube.com/@LennysPodcast)
-- **Original Archive**: [cvolawless/lennys-podcast-transcripts](https://github.com/cvolawless/lennys-podcast-transcripts)
+- **Original Project**: [chatPRD/lennys-podcast-transcripts](https://github.com/ChatPRD/lennys-podcast-transcripts)
 - **STORK Framework**: [stork-vs-code-extension](https://github.intuit.com/tax-taxdev/stork-vs-code-extension)
 
 ## License
