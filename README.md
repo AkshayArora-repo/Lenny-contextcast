@@ -37,7 +37,7 @@ Download [Cursor](https://cursor.sh) - the AI-powered code editor.
 
 **Step 2: Install STORK Extension**
 
-1. Go to [STORK VS Code Extension Releases](https://github.intuit.com/tax-taxdev/stork-vs-code-extension/releases)
+1. Go to [STORK VS Code Extension](https://github.intuit.com/tax-taxdev/stork-vs-code-extension/)
 2. Download the latest `.vsix` file
 3. In Cursor: `Cmd+Shift+P` → `Extensions: Install from VSIX...`
 4. Select the downloaded file
